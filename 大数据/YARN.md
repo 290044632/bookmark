@@ -83,6 +83,7 @@ sequenceDiagram
     NM->>Container: Start Container
     Container->>Container: Run Task / Executor
     Container->>AM: Report Status
-    NM->>AM: Report Status
+    NM->>RM: Report Status
+    Note over NM,Container: 10 and 11 run in parallel and start reporting as soon as the corresponding resources are activated
 
 ```
