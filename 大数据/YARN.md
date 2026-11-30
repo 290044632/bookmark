@@ -87,3 +87,15 @@ sequenceDiagram
     Note over NM,Container: 10 and 11 run in parallel and start reporting as soon as the corresponding resources are activated
 
 ```
+
+```mermaid
+graph LR
+    A(("RM"))
+    A-->|Contains|B["Scheduler \n(调度器)"]
+    A-->|Contains|C["ApplicationsManager \n(应用管理器)"]
+    B-->|功能|B1("负责根据容量、队列等常见限制，将资源分配给各种正在运行的应用程序")
+    B-->|特点|B2("1.纯粹是一个调度器，它不会对应用程序的状态进行任何监控或跟踪。
+    2.不保证会重启因应用程序故障或硬件故障而失败的任务。
+    3.调度器具有可插拔策略机制。")
+    C-->|功能|C1("负责接收作业提交，协商用于执行特定应用程序 AM 的第一个容器，并在 AM 容器发生故障时提供重启服务。")
+```
