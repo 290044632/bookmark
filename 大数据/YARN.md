@@ -63,3 +63,27 @@ graph LR
     
     %% Task / Executor需要向AM报告心跳，状态等
 ```
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor C as Client
+    participant RM as Resource Manager
+    participant NM as Node Manager
+    participant Container as Container
+    Note right of Container: A container is merely an abstraction. It does not actively invoke AM, Task, or Excutor, instead, they run within the container
+    participant AM as ApplicationMaster
+    C->>RM: Submit Application
+    RM->>NM: Select NM to run a container to start AM
+    NM->>Container: Start Container
+    Container->>AM: Run AM
+    AM->>RM: Register with RM, Request Resources
+    RM->>AM: Allocate container
+    AM->>NM: Start Container Command
+    NM->>Container: Start Container
+    Container->>Container: Run Task / Executor
+    Container->>AM: Report Status
+    NM->>AM: Report Status
+
+
+```
