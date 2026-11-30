@@ -71,7 +71,7 @@ sequenceDiagram
     participant RM as Resource Manager
     participant NM as Node Manager
     participant Container as Container
-    Note right of Container: A container is merely an abstraction. It does not actively invoke AM, Task, or Excutor, instead, they run within the container
+    Note right of Container: A container is merely an abstraction. It does not actively invoke AM, Task, or Excutor,<br/> instead, they run within the container
     participant AM as ApplicationMaster
     C->>RM: Submit Application
     RM->>NM: Select NM to run a container to start AM
@@ -84,6 +84,5 @@ sequenceDiagram
     Container->>Container: Run Task / Executor
     Container->>AM: Report Status
     NM->>AM: Report Status
-
 
 ```
