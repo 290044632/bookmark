@@ -33,6 +33,36 @@ graph LR
 ```
 
 ```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI
+    participant Driver
+    participant Compiler
+    participant Metastore
+    participant ExecutionEngine
+    participant Hadoop
+    User->>UI: Submit Query
+    UI->>Driver: executeQuery / Calls the execute interface （JDBC/ODBC)
+    Driver->>Compiler: getPlan / Creates a session handle for the query and sends the query to the compiler
+    Compiler->>Metastore: Get Metadata
+    Metastore-->>Compiler: Return Metadata
+    Compiler-->>Compiler: Generate Execution Plan
+    Compiler->>Driver: sendPlan / Send execution plan
+    Driver->>ExecutionEngine: executePlan / Executes the query plan
+    ExecutionEngine->>Metastore: Get Metadata / metaDataOps for DDLs
+    Metastore-->>ExecutionEngine: Return Metadata
+    ExecutionEngine->>Hadoop: Execute Job
+    Hadoop-->>ExecutionEngine: Job Completion
+    UI->>Driver: fetchResults / Retrieves query results
+    Driver->>ExecutionEngine: fetchResults / Retrieves query results
+    ExecutionEngine->>Hadoop: fetchResults / Retrieves query results
+    Hadoop-->>ExecutionEngine: Return Results
+    ExecutionEngine-->>Driver: Return Results
+    Driver-->>UI: Return Results
+```
+
+```mermaid
 graph LR    
     A(("Hive"))
     A-->|Component / Combine|A1{{"HCatalog"}}-->|explain|A11[["是 Hadoop 的表和存储管理层，它使用户能够使用不同的数据处理工具（包括 Pig 和 MapReduce）更轻松地在网格上读取和写入数据。"]]
