@@ -35,3 +35,13 @@ sequenceDiagram
     deactivate M1
     
 ```
+
+```mermaid
+graph LR
+    subgraph name["Input and Output types of a MapReduce job:  key-value pairs"]
+    direction LR
+        A((input)) -->|"&lt;k1,v1>"| B((map)) -->|"&lt;k2,v2>"| C((combine)) --> |"&lt;k2,v2>"|D((reduce)) -->|"&lt;k3,v3>"| E((output))
+    end
+
+```
+
