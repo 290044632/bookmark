@@ -111,10 +111,61 @@ table_dir/
     000000_0 ## 0号桶（文件1）
     000000_1 ## 1号桶（文件2）
     000000_2 ## 2号桶（文件3）
-  p_pt=2026-02-01/ ## partition(按日期分区)
+  p_dt=2026-02-01/ ## partition(按日期分区)
     000000_0 ## 0号桶（文件1）
     000000_1 ## 1号桶（文件2）
     000000_2 ## 2号桶（文件3）
+```
+
+```mermaid
+graph LR
+    A("Hive Metastore")
+    A-->|What|A1["是一种以数据库（关系型数据库）或文件为后端存储的对象存储"]
+    subgraph motivation["Motivation/动机"]
+        M1{{"数据抽象/data abstraction"}}
+        M2{{"数据发现/data discovery"}}
+    end
+    A-->motivation
+    subgraph objects["Metastore Objects / 元数据对象"]
+     direction LR
+        O1{{"Database"}}--->O11[["表的命名空间，如果用户未指定表的命名空间，则默认为default"]]
+        O2{{"Table"}}
+%%        --->O21[["1.表的元数据包含列列表、所有者、存储和 SerDe 信息;
+%%        2.可包含任何用户提供的key/value键值对数据；
+%%        3.存储信息包括底层数据的位置、文件输入和输出格式以及存储信息；
+%%        4.SerDe元数据包括序列化器和反序列化器的实现类以及实现所需的任何支持信息；
+%%        5.所有这些信息都可以在创建表期间提供。"]]
+        subgraph t_meta["Metadata / 元数据信息"]
+            T1[["list of columns / 列列表"]]
+            T2[["owner / 所有者"]]
+            T3[["storage information / 存储信息"]]-->T31>"存储信息包括底层数据的位置、文件输入和输出格式以及存储信息"]
+            T4[["SerDe information / SerDe信息"]]-->T41>"SerDe元数据包括序列化器和反序列化器的实现类以及实现所需的任何支持信息"]
+            T5[["key-value / 用户提供的key/value键值对数据"]]
+        end
+        O2-->T1
+        O2-->T2
+        O2-->T3
+        O2-->T4
+        O2-->T5
+        O3{{"Partition"}}
+        subgraph p_meta["Metadata / 元数据信息"]
+            P1[["own columns / 自己拥有的列"]]
+            P2[["SerDe information / SerDe信息"]]
+            P3[["Storage information / 存储信息"]]
+        end
+        O3-->P1
+        O3-->P2
+        O3-->P3
+    end
+    A-->O1
+    A-->O2
+    A-->O3
+    subgraph U_MODEL["使用模式"]
+    direction LR
+        embedded["Embedded / 嵌入式模式"]-->enote>"Hive客户端使用JDBC连接"]
+        remote["Remote / 远程模式"]-->rnote>"metastore使用Thrift协议提供服务"]
+    end
+    A-->U_MODEL
 ```
 
 [//]: # (```mermaid)
