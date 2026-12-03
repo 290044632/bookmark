@@ -28,7 +28,7 @@ graph LR
     A-->A4-->|explain|A41[["负责存储和管理元数据（存储仓库中各种表和分区的所有结构信息，包括列和列类型信息、读写数据所需的序列化器和反序列化器以及存储数据的相应HDFS文件）"]]
     A4-.->|Merged into the Metastore|A42("HCatalog")
     A42-.->|explain|A421[["是 Hadoop 的表和存储管理层，它使用户能够使用不同的数据处理工具（包括 Pig 和 MapReduce）更轻松地在网格上读取和写入数据。"]]
-    A-->A5-->|explain|A51[["执行编译器创建的执行计划。"]]
+    A-->A5-->|explain|A51[["执行编译器创建的执行计划（发送到Hadoop相关组件执行）。"]]
 
 ```
 
@@ -63,12 +63,72 @@ sequenceDiagram
 ```
 
 ```mermaid
-graph LR    
-    A(("Hive"))
-    A-->|Component / Combine|A1{{"HCatalog"}}-->|explain|A11[["是 Hadoop 的表和存储管理层，它使用户能够使用不同的数据处理工具（包括 Pig 和 MapReduce）更轻松地在网格上读取和写入数据。"]]
-    A-->|Component / Deprecated|A2{{"WebHCat"}}-->|explain|A21[["提供Web服务，可用于运行 Hadoop MapReduce（或 YARN）、Pig 和 Hive 作业。您还可以使用 HTTP（REST 风格）接口执行 Hive 元数据操作。"]]
-
+graph LR
+    A("Hive")
+    subgraph model["Data Model"]
+        direction TB
+        A1{{"Table"}}
+        A2{{"Partition"}}
+        A3{{"Bucket"}}
+    end
+    A --> A1
+    A --> A2
+    A --> A3
+    A1-->A10{{"内部表（Managed Table）"}}
+    A1-->|类似快捷方式或软链接|A11{{"外部表（External Table）"}}
+    subgraph common[共同点]
+    A110[["1.类似于关系型数据库中的表（如：MySQL的Table）;
+    2.表可以进行筛选、投影、连接和并集操作；
+    3.表的所有数据都存储在HDFS的一个目录中；
+    4.表中的行也是以带数据类型的列组成，与关系型数据库中的表类似。"]]
+    end
+    A10-->common
+    A11-->common
+    subgraph diff[不同点]
+        A101[["Hive既管理元数据又管理数据，如：Drop table时删除元数据的同时删除数据"]]
+        A111[["Hive不管理数据（映射到外部已存在的HDFS文件），如：Drop table时只删除元数据，不删除数据"]]
+    end
+    A10-->A101
+    A11-->A111
+    A2-->|explain|A21[["1.一个表有一个或多个分区键，他们决定了如何存储数据；
+    2.分区键的值决定了数据存储在HDFS中的目录结构（一个分区键对应HDFS中的一个目录）；
+    3.分区类似于关系型数据库中表的一个粗粒度索引，分区裁剪（Partition Pruning）让查询速度更快；"]]
+    A3-->|explain|A31[["1.一个表可以有多个桶，桶是文件；
+    2.桶类似于关系型数据库中的细粒度索引（对指定的列计算哈希值，然后按桶数量取模）；
+    3.桶可以加快查询速度（如：Join操作）；"]]
 ```
+
+```mermaid
+---
+title: Hive Table in HDFS
+config:
+  treeView:
+    showIcons: true
+---
+treeView-beta
+table_dir/
+  p_dt=2026-01-01/ ## partition(按日期分区，目录名称规则：分区键名=分区值)
+    000000_0 ## 0号桶（文件1）
+    000000_1 ## 1号桶（文件2）
+    000000_2 ## 2号桶（文件3）
+  p_pt=2026-02-01/ ## partition(按日期分区)
+    000000_0 ## 0号桶（文件1）
+    000000_1 ## 1号桶（文件2）
+    000000_2 ## 2号桶（文件3）
+```
+
+[//]: # (```mermaid)
+
+[//]: # (graph LR    )
+
+[//]: # (    A&#40;&#40;"Hive"&#41;&#41;)
+
+[//]: # (    A-->|Component / Combine|A1{{"HCatalog"}}-->|explain|A11[["是 Hadoop 的表和存储管理层，它使用户能够使用不同的数据处理工具（包括 Pig 和 MapReduce）更轻松地在网格上读取和写入数据。"]])
+
+[//]: # (    A-->|Component / Deprecated|A2{{"WebHCat"}}-->|explain|A21[["提供Web服务，可用于运行 Hadoop MapReduce（或 YARN）、Pig 和 Hive 作业。您还可以使用 HTTP（REST 风格）接口执行 Hive 元数据操作。"]])
+
+[//]: # ()
+[//]: # (```)
 
 ```mermaid
 graph LR
