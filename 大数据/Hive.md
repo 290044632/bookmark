@@ -168,6 +168,47 @@ graph LR
     A-->U_MODEL
 ```
 
+```mermaid
+---
+title: Hive Compiler Components
+---
+stateDiagram
+    direction LR
+    A:Parser/解析器
+    note right of A
+        将查询字符串转换为解析树表示。
+    end note
+    B:Semantic Analyser/语义分析器
+    note right of B
+        1.将解析树转换为基于块的内部查询表示，而不是操作符树，为后续优化留下空间；
+        2.进行语义分析，确保查询语句的正确性和完整性；
+        3.类型检查和任何隐式类型转换；
+        4.如果有分区则收集分区表达式，为后期分区裁剪做准备；
+        5.收集采样信息，作为元数据传递下去，为后续优化做准备；
+    end note
+    C:Logical Plan Generator/逻辑计划生成器
+    note right of C
+        1.将内部查询表示转换为逻辑计划，逻辑计划由操作符树组成；
+        2.优化器来转换计划以提高性能；
+    end note
+    D:Query Plan Generator/查询计划生成器
+    note right of D
+        1.将逻辑计划转换为一系列物理（MapReduce/DAG【Directed Acyclic Graph/有向无环图】）任务；
+        2.将分区/采样信息注入物理任务中；
+        3.将物理任务以文件的形式落盘，然后Driver交由YARN执行；
+    end note
+    A-->B
+    B-->C: Optimizer/优化器介入
+    C-->D: Optimizer/优化器介入
+
+```
+
+```mermaid
+graph LR
+    A("Hive Compiler")
+    
+```
+
 [//]: # (```mermaid)
 
 [//]: # (graph LR    )
