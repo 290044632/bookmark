@@ -203,11 +203,6 @@ stateDiagram
 
 ```
 
-```mermaid
-graph LR
-    A("Hive Compiler")
-    
-```
 
 [//]: # (```mermaid)
 
