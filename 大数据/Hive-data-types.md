@@ -62,3 +62,39 @@ graph TD
     D-->VOID
     VOID-.->|special value|NULL[NULL]
 ```
+
+```mermaid
+sequenceDiagram
+   participant BINARY
+   Note left of BINARY: 实现箭头线代表方向所经过的节点都支持起始节点到它的隐式转换<br/><br/>虚线X箭头代表方向所经过的节点不支持起始节点到它的隐式转换
+   participant  VOID
+   participant  BOOLEAN
+   participant  TINYINT
+   participant  SMALLINT
+   participant  INT
+   participant  BIGINT
+   participant  FLOAT
+   participant  DOUBLE
+   participant  DECIMAL
+   participant  BOOLEAN
+   participant  STRING
+   participant  VARCHAR
+   participant  TIMESTAMP
+   participant DATE
+  
+   BINARY--xVARCHAR: NOT Allowed Implicit Conversions
+   VOID->>VARCHAR: Allowed Implicit Conversions
+   BOOLEAN--xVARCHAR: NOT Allowed Implicit Conversions
+   TINYINT->>VARCHAR: Allowed Implicit Conversions
+   SMALLINT->>VARCHAR: Allowed Implicit Conversions
+   INT->>VARCHAR: Allowed Implicit Conversions
+   BIGINT->>VARCHAR: Allowed Implicit Conversions
+   FLOAT->>VARCHAR: Allowed Implicit Conversions
+   DOUBLE->>VARCHAR: Allowed Implicit Conversions
+   DECIMAL->>VARCHAR: Allowed Implicit Conversions
+   VARCHAR->>DOUBLE: Allowed Implicit Conversions
+   STRING->>DOUBLE: Allowed Implicit Conversions
+   DATE->>STRING: Allowed Implicit Conversions
+   TIMESTAMP->>STRING: Allowed Implicit Conversions
+    Note over DATE,TIMESTAMP: 支持转换，但精度会丢失
+```
