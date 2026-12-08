@@ -92,7 +92,8 @@ graph LR
     A11-->A111
     A2-->|explain|A21[["1.一个表有一个或多个分区键，他们决定了如何存储数据；
     2.分区键的值决定了数据存储在HDFS中的目录结构（一个分区键对应HDFS中的一个目录）；
-    3.分区类似于关系型数据库中表的一个粗粒度索引，分区裁剪（Partition Pruning）让查询速度更快；"]]
+    3.分区类似于关系型数据库中表的一个粗粒度索引，分区裁剪（Partition Pruning）让查询速度更快；
+    4.分区列是一个虚拟列，不是数据本身的一部分，是在加载时派生出来的。"]]
     A3-->|explain|A31[["1.一个表可以有多个桶，桶是文件；
     2.桶类似于关系型数据库中的细粒度索引（对指定的列计算哈希值，然后按桶数量取模）；
     3.桶可以加快查询速度（如：Join操作）；"]]
@@ -228,4 +229,31 @@ graph LR
   A2-->|Include|A21[["UDFs（user defined functions）"]]
   A2-->|Include|A22[["UDAFs（user defined aggregate ）"]]
   A2-->|Include|A23[["UDTFs（user defined table functions）"]]
+```
+
+```mermaid
+ishikawa-beta
+Primitive Types（原始类型）
+    Numeric Types（数字类型）
+         Integers（整数）
+             TINYINT（1字节）
+             SMALLINT（2字节）
+             INT（4字节）
+             BIGINT（8字节）
+         Floating point numbers（浮点数）
+            FLOAT（单精度）
+            DOUBLE（双精度）
+            DECIMAL（精确数/用户自定义比例和精度的固定点值）
+    Boolean Type（布尔类型）
+        BOOLEAN（TRUE/FALSE）
+    String Type（字符串类型）
+        STRING（字符串）
+        VARCHAR（可变长度字符串/maximum length）
+        CHAR（固定长度字符串/a defined length）
+    Date and Time Type（日期和时间类型）
+        DATE（日期）
+        TIMESTAMP（不带时区的时间）
+        TIMESTAMP WITH LOCAL TIME ZONE（带时区的时间）
+    Binary Type（二进制类型）
+        BINARY（字节序列）
 ```
