@@ -204,20 +204,6 @@ stateDiagram
 
 ```
 
-
-[//]: # (```mermaid)
-
-[//]: # (graph LR    )
-
-[//]: # (    A&#40;&#40;"Hive"&#41;&#41;)
-
-[//]: # (    A-->|Component / Combine|A1{{"HCatalog"}}-->|explain|A11[["是 Hadoop 的表和存储管理层，它使用户能够使用不同的数据处理工具（包括 Pig 和 MapReduce）更轻松地在网格上读取和写入数据。"]])
-
-[//]: # (    A-->|Component / Deprecated|A2{{"WebHCat"}}-->|explain|A21[["提供Web服务，可用于运行 Hadoop MapReduce（或 YARN）、Pig 和 Hive 作业。您还可以使用 HTTP（REST 风格）接口执行 Hive 元数据操作。"]])
-
-[//]: # ()
-[//]: # (```)
-
 ```mermaid
 graph LR
   A["Hive SQL"]
@@ -229,31 +215,4 @@ graph LR
   A2-->|Include|A21[["UDFs（user defined functions）"]]
   A2-->|Include|A22[["UDAFs（user defined aggregate ）"]]
   A2-->|Include|A23[["UDTFs（user defined table functions）"]]
-```
-
-```mermaid
-ishikawa-beta
-Primitive Types（原始类型）
-    Numeric Types（数字类型）
-         Integers（整数）
-             TINYINT（1字节）
-             SMALLINT（2字节）
-             INT（4字节）
-             BIGINT（8字节）
-         Floating point numbers（浮点数）
-            FLOAT（单精度）
-            DOUBLE（双精度）
-            DECIMAL（精确数/用户自定义比例和精度的固定点值）
-    Boolean Type（布尔类型）
-        BOOLEAN（TRUE/FALSE）
-    String Type（字符串类型）
-        STRING（字符串）
-        VARCHAR（可变长度字符串/maximum length）
-        CHAR（固定长度字符串/a defined length）
-    Date and Time Type（日期和时间类型）
-        DATE（日期）
-        TIMESTAMP（不带时区的时间）
-        TIMESTAMP WITH LOCAL TIME ZONE（带时区的时间）
-    Binary Type（二进制类型）
-        BINARY（字节序列）
 ```
