@@ -291,7 +291,10 @@
   - `Apache Parquet`：[https://parquet.apache.org/docs/](https://parquet.apache.org/docs/)
   - `Apache ORC`：[https://orc.apache.org/specification/](https://orc.apache.org/specification/)
   - `Hadoop HDFS`：[https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html#Introduction](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html#Introduction)
-  - `Hadoop YARN`:[https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html](https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html)
+  - `Hadoop YARN`：[https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html](https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html)
+  - `Flume`：[https://flume.apache.org/releases/content/1.11.0/FlumeUserGuide.html](https://flume.apache.org/releases/content/1.11.0/FlumeUserGuide.html)
+  - `Hive`：[https://hive.apache.org/docs/latest/introduction-to-apache-hive/](https://hive.apache.org/docs/latest/introduction-to-apache-hive/)
+  - `Spark`：[https://spark.apache.org/docs/latest/rdd-programming-guide.html#overview](https://spark.apache.org/docs/latest/rdd-programming-guide.html#overview)
 
 # 政府网站
 
