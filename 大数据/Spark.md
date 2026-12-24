@@ -76,49 +76,7 @@ graph LR
     Worker -.->|解释| Worker_note@{ shape: braces, label: "1.集群中运行应用代码的任意节点
     2.一个集群可以有多个工作节点" }
     Application -->|运行容器（Executor的物理运行节点）| Worker
-%%    classDef virtual_node stroke-dasharray: 5 5, color:red,stroke:red
-%%    class Job,Stage virtual_node
 ```
-
-[//]: # (```mermaid)
-
-[//]: # (---)
-
-[//]: # (config:)
-
-[//]: # (  flowchart:)
-
-[//]: # (    curve: basis)
-
-[//]: # (---)
-
-[//]: # (graph LR)
-
-[//]: # (    A&#40;"Spark Application"&#41;)
-
-[//]: # (    B&#40;"Driver program / 驱动程序"&#41;)
-
-[//]: # (    B -->|作用| B_NOTE@{ shape: braces, label: "1.运行用户写的main函数)
-
-[//]: # (2.负责定义Spark应用逻辑、创建RDD、触发行动操作，并把任务调度到集群上)
-
-[//]: # (3.任务的执行是在集群节点上，而不是在Driver单机上执行&#40;单机模式除外&#41;，Driver只是负责任务的调度" })
-
-[//]: # (    C&#40;"Executor / 执行器"&#41;)
-
-[//]: # (    C -->|作用| C_NOTE@{ shape: braces, label: "1.负责以线程池的形式执行Driver分发的任务&#40;Task&#41;)
-
-[//]: # (2.把RDD分区数据缓存在自己的内存/磁盘)
-
-[//]: # (3.上报Task状态和心跳给Driver)
-
-[//]: # (4.保存广播变量的副本" })
-
-[//]: # (    A -->|1 . . 1| B)
-
-[//]: # (    A -->|1 . . *| C)
-
-[//]: # (```)
 
 ```mermaid
 graph LR
