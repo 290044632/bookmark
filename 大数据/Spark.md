@@ -94,10 +94,72 @@ graph LR
     4.可放入内存缓存复用，并在节点故障时自动恢复"}
     B -->|Feature| B1_NOTE@{ shape: braces, label: "1. RDD是不可变的，每次转换都会生成一个新的RDD
     2. RDD是惰性的，只有遇到动作(Action)才会触发计算" }
+    B-->B2((("operations/操作类型")))
+    B21{{"transformations/转换"}}-.->|解释| B21_NOTE@{ shape: braces, label: "1.从现有数据集创建新的数据集
+    2.转换操作是惰性的，只有遇到动作操作才会触发计算" }
+    B22{{"actions/动作"}}-.->|解释| B22_NOTE@{ shape: braces, label: "1.对数据集运行计算后向驱动程序返回值
+    2.多次动作可能会触发转换操作的重新运行，可通过cache()或persist()方法缓存中间结果" }
+    B2--> B21 & B22
     C["shared variables"]
     A -->|Core abstract| B
     A -->|Second abstract| C
     C --> C1{{"Broadcast Variables/广播变量"}} --> C1_NOTE@{ shape: braces, label: "用于在所有节点上将值缓存到内存中" }
     C --> C2{{"Accumulators/累加器"}} --> C2_NOTE@{ shape: braces, label: "用于计数累加(操作需满足交换律和结合律)" }
+```
+
+```mermaid
+block
+    columns 1
+    block: DList:1
+        DL["输入数据"]
+        One["Hello World"]
+        Two["Hello Spark"]
+        Three["Hello Java"]
+    end
+    blockArrowId1<["&nbsp;&nbsp;&nbsp;"]>(down)
+    block: RCList:1
+        RC["代码"]
+        sc["sc.parallelize(lines, 2)"]
+        flatMap["flatMap()"]
+        mapToPair["mapToPair()"]
+        reduceByKey["reduceByKey()"]
+        collect["collect()"]
+        sc-->flatMap
+        flatMap-->mapToPair
+        mapToPair-->reduceByKey
+        reduceByKey-->collect
+    end
+    blockArrowId2<["&nbsp;&nbsp;&nbsp;"]>(down)
+    block: StageList:1
+        Stage["阶段"]
+        Stage0["Stage0(flatMap -> mapToPair -> reduceByKey)"]
+        space
+        Stage1["Stage1(reduceByKey -> collect)"]
+        Stage0--"Stage0的任务在Executor写Shuffle数据，Stage1的任务在Executor读Shuffle数据"-->Stage1
+    end
+    blockArrowId3<["&nbsp;&nbsp;&nbsp;"]>(down)
+    block: TaskList:1
+        columns 2
+        block:TaskSubList:1
+            Task["任务"]
+            Task0["Task0(flatMap -> mapToPair -> reduceByKey)"]
+            Task1["Task1(flatMap -> mapToPair -> reduceByKey)"]
+            Task2["Stage1 Task(reduce端)"]
+        end
+        Driver["Driver"]:1
+    end
+    space
+    space
+    block: DEList:1
+        Executor["Executor"]
+    end
+    Stage0--"根据sc.parallelize(lines, 2)的设置产生2个任务"-->Task0 
+    Stage0-->Task1
+    Stage1--"Task数等于reduceByKey输出分区数（默认不一定为2）"-->Task2
+    Task0-- "将整个Task中的闭包函数+关联变量+部分数据列化打包传输" -->Executor
+    Task1-- "同Task0细节一样" -->Executor
+    Task2-->Executor
+    Stage1-- "动作（collect）留在Driver收集、汇总" -->Driver
+    Stage1-- "如果动作也有闭包含数（foreach）也会将其序列化传输" -->Executor
 ```
 
