@@ -100,11 +100,16 @@ graph LR
     B22{{"actions/动作"}}-.->|解释| B22_NOTE@{ shape: braces, label: "1.对数据集运行计算后向驱动程序返回值
     2.多次动作可能会触发转换操作的重新运行，可通过cache()或persist()方法缓存中间结果" }
     B2--> B21 & B22
+    B2-.->B23{{"Shuffle"}}-.->|解释| B23_NOTE@{ shape: braces, label: "1.重新分配数据的机制，它可以将数据以不同的方式分组到不同的分区中
+    2.通常涉及在执行器和机器之间复制数据，因此 shuffle 是一项复杂且成本高昂的操作" }
     C["shared variables"]
     A -->|Core abstract| B
     A -->|Second abstract| C
     C --> C1{{"Broadcast Variables/广播变量"}} --> C1_NOTE@{ shape: braces, label: "用于在所有节点上将值缓存到内存中" }
     C --> C2{{"Accumulators/累加器"}} --> C2_NOTE@{ shape: braces, label: "用于计数累加(操作需满足交换律和结合律)" }
+
+    classDef optional_red stroke-dasharray: 5 5 color:red,stroke:red
+    class B23,B23_NOTE optional_red
 ```
 
 ```mermaid
