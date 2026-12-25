@@ -45,18 +45,21 @@ graph LR
     subgraph Application
         direction LR
         Driver("Driver program")
-        Driver -.->|解释| Driver_node@{ shape: braces, label: "1.运行应用程序的main()函数并创建 SparkContext的过程
+        Driver -.->|解释| Driver_node@{ shape: braces, label: "1.运行应用程序的main()函数并创建SparkContext的进程
         2.构建DAG、划分Stage、生成并调度Task" }
         subgraph Job
             subgraph Stage
-                direction RL
+                direction LR
                 JTask1("Task...1")
                 JTaskN("Task...N")
                 JTask1 & JTaskN -.->|解释| JTask_note@{ shape: braces, label: "任务是发送给executor执行计算的基本单位" }
+                JTask1<-.->|1..1|Partition("Partition")-.->|解释| Partition_note@{ shape: braces, label: "1.分区是RDD的最小划分单位（并行度最基本单位）
+                2.一个分区由对应的一个Task执行" }
             end
         end
-        Job -.->|解释| Job_note@{ shape: braces, label: "由多个任务(Task)组成的并行计算，响应Spark操作（Action，例如 save、collect）而生成" }
-        Stage -.->|解释| Stage_note@{ shape: braces, label: "每个作业(Job)被分解为更小的任务集，称之为阶段，阶段之间相互依赖（类似MapReduce中的map和reduce阶段）" }
+        Job -.->|解释| Job_note@{ shape: braces, label: "1.由多个任务(Task)组成的并行计算，响应Spark操作（Action，例如 save、collect）而生成
+        2.一个Action会触发一个Job的执行，一个Application可以包含多个Job" }
+        Stage -.->|解释| Stage_note@{ shape: braces, label: "每个作业(Job)被分解为多个更小的阶段(Stage)，阶段之间相互依赖（类似MapReduce中的map和reduce阶段）" }
         Driver -->|Action触发| Job
         subgraph Executor["Executor[1...N]"]
             Task1("Task...1")
@@ -75,7 +78,11 @@ graph LR
     Worker((("Worker Node[1...N]")))
     Worker -.->|解释| Worker_note@{ shape: braces, label: "1.集群中运行应用代码的任意节点
     2.一个集群可以有多个工作节点" }
-    Application -->|运行容器（Executor的物理运行节点）| Worker
+    Application -->|运行载体（进程或容器，Executor的物理运行节点）| Worker
+    Deploy("Deploy mode")-.->|解释|Deploy_note@{ shape: braces, label: "1.部署模式决定了Driver程序运行的位置
+    2.“Cluster”模式下Driver运行在Worker节点上（YARN/K8s下为容器/Pod，Standalone下为Worker进程空间）
+    3.“Client”模式下Driver运行在提交作业的客户端上" }
+    Deploy---|部署模式|Application
 ```
 
 ```mermaid
