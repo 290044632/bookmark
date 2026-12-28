@@ -168,7 +168,7 @@ block
     Stage1-- "如果动作也有闭包含数（foreach）也会将其序列化传输" -->Executor
 ```
 ```mermaid
-graph TB
+graph LR
     subgraph Shuffle["The internal process of shuffle"]
         subgraph MapTasks
             direction LR
