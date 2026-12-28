@@ -167,4 +167,34 @@ block
     Stage1-- "动作（collect）留在Driver收集、汇总" -->Driver
     Stage1-- "如果动作也有闭包含数（foreach）也会将其序列化传输" -->Executor
 ```
+```mermaid
+graph TB
+    subgraph Shuffle["The internal process of shuffle"]
+        subgraph MapTasks
+            direction LR
+            B1("map task") -->|数据有序写入| B1_memory@{ shape: datastore, label: "Memory" } -->|内存不足时| B1_spill@{ shape: doc, label: "Spill to disk" }
+            BN("map task") -->|数据有序写入| BN_memory@{ shape: datastore, label: "Memory" } -->|内存不足时| BN_spill@{ shape: doc, label: "Spill to disk" }
+        end
+        M@{ shape: subproc, label: "Merge to single file and index file for each map task" }
+        B1_spill & BN_spill -->|按目标分区排序| M
+        subgraph ReduceTasks
+            direction LR
+            R1("reduce task")
+            RN("reduce task")
+        end
+    %% 由于局限性这里画了双向箭头，实则箭头由reduce task指向file
+        M <-->|按分区索引读取数据| R1 & RN
+        subgraph F1["Situation 1"]
+            direction LR
+            Re1[action局部结果] -->|上报，产生全局结果| Driver((("Drvier")))
+            Driver-.->|解释|Driver_note@{ shape: braces, label: "1. 此步骤不是必须的，只有当需要汇集全局结果时才进行" }
+        end
+%%        ReduceTasks --> F1
+        subgraph F2["Situation 2"]
+            direction LR
+            Re2[下游RDD的一个Partition] -->|发送给下游任务| Next[["Next ShuffleMapTask"]]
+        end
+        ReduceTasks -->|产出结果| F1 & F2
+    end
 
+```
